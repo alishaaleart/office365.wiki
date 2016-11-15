@@ -23,7 +23,8 @@ Microsoft Office 365 Impersonation management role is a great feature that allow
 To add application impersonation rights in Office 365 using Powershell, a user need to follow the below mentioned steps:
 
 **	First, you need to run the Powershell and check its latest version by typing:**
-**cmdlet:$PSVersionTable**
+cmdlet:$PSVersionTable
+
 
 
 ***                	If the response is empty that means you are using version 1.0.**
