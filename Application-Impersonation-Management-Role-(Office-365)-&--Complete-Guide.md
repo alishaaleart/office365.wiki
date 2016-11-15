@@ -14,50 +14,54 @@ Microsoft Office 365 Impersonation management role is a great feature that allow
  5.	It is originally designed to access one-to-many mailboxes that decrease the complexity and overhead of managing new users that are to be added to the application scope.
 
 **How to Grant Application Impersonation Rights in Office 365**
-There are various benefits of application impersonation management role (Office 365) available. Below mentioned are the methods that a user can use to set application impersonation rights in Office 365: 
-   •	By using Powershell
-   •	By using Exchange Admin Centre
 
-•	Grant Application Impersonation Rights in Office 365 using Powershell
+**There are various benefits of application impersonation management role (Office 365) available. Below mentioned are the methods that a user can use to set application impersonation rights in Office 365: **
+* 	By using Powershell
+* 	By using Exchange Admin Centre
+
+* 	Grant Application Impersonation Rights in Office 365 using Powershell
 To add application impersonation rights in Office 365 using Powershell, a user need to follow the below mentioned steps:
 
-   1.	First, you need to run the Powershell and check its latest version by typing:
-cmdlet:$PSVersionTable
+1. 	First, you need to run the Powershell and check its latest version by typing:
+                          cmdlet:$PSVersionTable
 
-     •	If the response is empty that means you are using version 1.0.
-     •	See the detailed answer for newer versions
 
-  2.	To avoid the issues related compatibility, keep the Powershell updated always
-  3.	If you wants to handle the roles or permissions locally then, you need to execute the commands in Exchange Management Shell (EMS)
+*      	If the response is empty that means you are using version 1.0.
+*      	See the detailed answer for newer versions
 
-  4.	To check the impersonation roles are granted or not, execute the command: 
+2. 	To avoid the issues related compatibility, keep the Powershell updated always
+3. 	If you wants to handle the roles or permissions locally then, you need to execute the commands in Exchange Management Shell (EMS)
+
+4. 	To check the impersonation roles are granted or not, execute the command: 
 	
 	Get-ManagementRoleAssigment-RoleAssignee “<account name>”-Role 	ApplicationImpersonation -Role ApplicationImpersonation- RoleAssigneeType user
 
 	here, <account name> means name of administrator account that you want to check on 	the target server
 
-  5.	Now, to add mailbox impersonation role, you need to write the following command:
+5.	Now, to add mailbox impersonation role, you need to write the following command:
 
 New-ManagementRoleAssignment -Name:<impersonation Assignment Name> -Role:ApplicationImpersonation -User: “<account name>”
 
 Here, <impersonation Assignment Name> is the name of user’s choice that must be unique
 
-•	Remove Impersonation Rights in Office 365 Using Powershell
+* 	Remove Impersonation Rights in Office 365 Using Powershell
 If a user wants to remove the impersonation roles, a user need to write the following command:
 
 Get-ManagementRoleAssignment -RoleAssignee “<account name>” -Role Applicationimpersonation -Role AssigneeType user | Remove- ManagementRoleAssignment
 
-   •	Set Impersonation Rights In Office 365 Using Exchange Admin Centre (EAC)
-To assign application impersonation management role in Office 365, you need to follow the stepwise instruction mentioned below:
-   1.	Using Exchange Admin Center or an admin account, log in to your Microsoft Office 365 account
-   2.	Now, on Office 365 access the Exchange tab and go to Permissions in the left pane under Dashboard
-   3.	After that click on admin roles and then select Discovery management by double-clicking it in the right pane
-   4.	In Discovery Management Window, click on + button to set application impersonation
-   5.	Now, from the drop down list select “ApplicationImpersonation” and click on add button then, click on OK button
-   6.	To verify, check ApplicationImpersonation has been added under the roles or not
-   7.	Now, go to Members section and click on + option, a new Window get appears
-   8.	Choose the user name and click on add button --> click OK
-   9.	To verify, check the Member section for the user name, if user name is in the list click on Save button, otherwise go to step 7
+*    	Set Impersonation Rights In Office 365 Using Exchange Admin Centre (EAC)
+
+**To assign application impersonation management role in Office 365, you need to follow the stepwise instruction mentioned below:**
+
+1. 	Using Exchange Admin Center or an admin account, log in to your Microsoft Office 365 account
+2. 	Now, on Office 365 access the Exchange tab and go to Permissions in the left pane under Dashboard
+3. 	After that click on admin roles and then select Discovery management by double-clicking it in the right pane
+4. 	In Discovery Management Window, click on + button to set application impersonation
+5. 	Now, from the drop down list select “ApplicationImpersonation” and click on add button then, click on OK button
+6. 	To verify, check ApplicationImpersonation has been added under the roles or not
+7. 	Now, go to Members section and click on + option, a new Window get appears
+8. 	Choose the user name and click on add button --> click OK
+9. 	To verify, check the Member section for the user name, if user name is in the list click on Save button, otherwise go to step 7
 
 **Note:** For a small scale business, according to Microsoft Office 365 one can not grant impersonation rights manually. All such permissions are managed by the default admin only.
 
