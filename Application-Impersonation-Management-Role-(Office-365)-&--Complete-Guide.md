@@ -1,4 +1,5 @@
 Office 365 provides a role/ right named as application impersonation. This feature allows admin to impersonate another user in an organization to perform any task in his place. When one with a single user account needs to manage multiple user accounts, it becomes essential to have Office 365 application impersonation rights (if you are not an admin).  
+
 Impersonation role allows a user, such as an application engineer, to grant certain rights of the admin to a user account. Using this feature, a user can perform any operations that are granted to impersonated account, instead of the permission granted to their own account. This post is a complete guide for the ones who want to explore about this feature. In the further sections, why there is need to impersonate Office 365 user mailboxes and different methods to set and remove impersonation rights in Office 365 and how to grant application impersonation rights in Office 365 are discussed.
 
 
