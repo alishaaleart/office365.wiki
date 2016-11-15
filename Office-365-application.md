@@ -1,0 +1,1 @@
+Brief introduction to Office 365 application impersonation rights, its need, &amp; how to remove/ grant impersonation management role in Office 365.
